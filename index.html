@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile First: Полное руководство по проектированию интерфейсов</title>
+    <meta name="description" content="Подробное руководство по Mobile First подходу, реальные сценарии использования, принципы проектирования и практические примеры с Bootstrap 5">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <nav id="navbar" class="navbar navbar-expand-xl navbar-dark fixed-top glass-nav">
+        <div class="container-fluid px-xl-5">
+            <a class="navbar-brand logo-text" href="#hero">
+                <i class="fas fa-layer-group me-2"></i>
+                <span class="fw-bold">Mobile</span>First
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#what-is">
+                            <i class="fas fa-question-circle me-2"></i>Что это?
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="principlesDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-chess-board me-2"></i>Принципы
+                        </a>
+                        <ul class="dropdown-menu glass-dropdown">
+                            <li><a class="dropdown-item" href="#principles">Основные принципы</a></li>
+                            <li><a class="dropdown-item" href="#core-ideas">Ключевые идеи</a></li>
+                            <li><a class="dropdown-item" href="#mental-shift">Смена мышления</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="scenariosDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-check me-2"></i>Сценарии
+                        </a>
+                        <ul class="dropdown-menu glass-dropdown">
+                            <li><a class="dropdown-item" href="#real-scenarios">Реальные сценарии</a></li>
+                            <li><a class="dropdown-item" href="#user-personas">Персоны пользователей</a></li>
+                            <li><a class="dropdown-item" href="#context-matters">Контекст использования</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="bootstrapDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fab fa-bootstrap me-2"></i>Bootstrap 5
+                        </a>
+                        <ul class="dropdown-menu glass-dropdown">
+                            <li><a class="dropdown-item" href="#bootstrap-philosophy">Философия Bootstrap</a></li>
+                            <li><a class="dropdown-item" href="#grid-system">Сетка и брейкпоинты</a></li>
+                            <li><a class="dropdown-item" href="#utilities">Утилиты и компоненты</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="practiceDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-code me-2"></i>Практика
+                        </a>
+                        <ul class="dropdown-menu glass-dropdown">
+                            <li><a class="dropdown-item" href="#step-by-step">Пошаговый гайд</a></li>
+                            <li><a class="dropdown-item" href="#code-examples">Примеры кода</a></li>
+                            <li><a class="dropdown-item" href="#common-mistakes">Типичные ошибки</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">                   
+                    <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#cheatSheetModal">
+                        <i class="fas fa-star me-2"></i>Шпаргалка
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section id="hero" class="hero-section d-flex align-items-center min-vh-100">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-badge mb-4">
+                        <span class="badge bg-primary-gradient">Полное руководство</span>
+                        <span class="badge bg-warning-gradient ms-2">Для начинающих</span>
+                    </div>
+                    
+                    <h1 class="display-1 fw-black mb-4 animate-typing">
+                        <span class="text-gradient">Mobile First</span>
+                        <br>
+                        <span class="fs-2">Как проектировать интерфейсы под реальные сценарии</span>
+                    </h1>
+                    
+                    <p class="lead mb-4 fs-4">
+                        Подробное объяснение почему начинать с мобильной версии — это не просто мода, а необходимость. 
+                        Разбираем философию, практику и инструменты.
+                    </p>
+                    
+                    <div class="hero-stats d-flex flex-wrap gap-3 mb-5">
+                        <div class="stat-item">
+                            <div class="stat-number">71%</div>
+                            <div class="stat-label">трафика с мобильных</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">53%</div>
+                            <div class="stat-label">пользователей уйдут при медленной загрузке</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">проектов требуют mobile-first подхода</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions d-flex flex-wrap gap-3">
+                        <a href="#what-is" class="btn btn-primary btn-lg px-4 py-3">
+                            <i class="fas fa-play-circle me-2"></i>Начать изучение
+                        </a>
+                        <button class="btn btn-outline-light btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#videoModal">
+                            <i class="fas fa-video me-2"></i>Видео-объяснение
+                        </button>
+                        <button class="btn btn-success btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#quizModal">
+                            <i class="fas fa-brain me-2"></i>Проверь знания
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="hero-visual mt-5 mt-lg-0">
+                        <div class="device-comparison">
+                            <div class="mobile-device">
+                                <div class="device-header">
+                                    <div class="camera"></div>
+                                </div>
+                                <div class="device-screen">
+                                    <div class="screen-content">
+                                        <div class="mobile-content">
+                                            <div class="mb-3">
+                                                <div class="mobile-nav">
+                                                    <i class="fas fa-bars"></i>
+                                                    <span>Главная</span>
+                                                    <i class="fas fa-search"></i>
+                                                </div>
+                                            </div>
+                                            <div class="mobile-card">
+                                                <h5>Mobile First</h5>
+                                                <p>Сначала думаем о мобильных</p>
+                                            </div>
+                                            <div class="mobile-card">
+                                                <h5>Контент — король</h5>
+                                                <p>Только самое важное</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="comparison-arrow">
+                                <i class="fas fa-arrow-right fa-2x"></i>
+                            </div>
+                            
+                            <div class="desktop-device">
+                                <div class="device-frame">
+                                    <div class="device-screen">
+                                        <div class="screen-content">
+                                            <div class="desktop-content">
+                                                <div class="desktop-nav d-flex justify-content-between align-items-center mb-4">
+                                                    <div class="nav-logo fw-bold">MobileFirst</div>
+                                                    <div class="nav-menu d-flex" style=" white-space: normal; line-height: 1rem">
+                                                        <span class="me-3">Главная</span>
+                                                        <span class="me-3">О нас</span>
+                                                        <span>Контакты</span>
+                                                    </div>
+                                                </div>
+                                                <div class="row g-3">
+                                                    <div class="col-8">
+                                                        <div class="desktop-card p-3 h-100">
+                                                            <h3 class="mb-2">Mobile First подход</h3>
+                                                            <p class="mb-0">Полное руководство по проектированию интерфейсов</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <div class="desktop-card p-3 h-100">
+                                                            <h5 class="mb-2">Дополнительно</h5>
+                                                            <p class="mb-0">Дополнительный контент для больших экранов</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Основное содержание -->
+    <main class="main-content">
+        <!-- Что такое Mobile First -->
+        <section id="what-is" class="section-py">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2 class="display-3 fw-bold mb-3">
+                        <i class="fas fa-question-circle text-primary me-3"></i>
+                        Что такое Mobile First?
+                    </h2>
+                    <p class="lead fs-4">Полное определение, история и почему это важно</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="definition-card p-5 mb-5">
+                            <h3 class="mb-4">
+                                <i class="fas fa-bookmark text-warning me-2"></i>
+                                Формальное определение
+                            </h3>
+                            <p class="fs-5">
+                                <strong>Mobile First</strong> — это подход к проектированию и разработке веб-интерфейсов, при котором 
+                                в первую очередь создается версия для мобильных устройств, а затем, с помощью прогрессивного улучшения 
+                                (progressive enhancement), добавляются функции и контент для планшетов и настольных компьютеров.
+                            </p>
+                            <div class="mt-4 p-4 bg-dark rounded">
+                                <h5><i class="fas fa-lightbulb text-info me-2"></i>Простыми словами:</h5>
+                                <p class="mb-0">
+                                    Это как строить дом: сначала фундамент (мобильная версия), потом стены (планшет), 
+                                    а потом уже украшаем фасад и добавляем балкон (десктоп). Не наоборот!
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-card h-100">
+                                    <div class="info-card-header">
+                                        <i class="fas fa-history fa-2x"></i>
+                                        <h4>История подхода</h4>
+                                    </div>
+                                    <div class="info-card-body">
+                                        <ul>
+                                            <li><strong>2009</strong> — Люк Вроблевски впервые сформулировал концепцию</li>
+                                            <li><strong>2010</strong> — Этан Маркотт предложил Responsive Web Design</li>
+                                            <li><strong>2012</strong> — Google объявил о поддержке mobile-first</li>
+                                            <li><strong>2015</strong> — Mobile трафик превысил desktop трафик</li>
+                                            <li><strong>2018</strong> — Google внедрил mobile-first индексацию</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="info-card h-100">
+                                    <div class="info-card-header">
+                                        <i class="fas fa-exclamation-triangle fa-2x"></i>
+                                        <h4>Чем НЕ является Mobile First</h4>
+                                    </div>
+                                    <div class="info-card-body">
+                                        <ul>
+                                            <li>Это не просто "ужимание" desktop версии</li>
+                                            <li>Это не отдельная мобильная версия сайта</li>
+                                            <li>Это не только про маленькие экраны</li>
+                                            <li>Это не временная мода или тренд</li>
+                                            <li>Это не усложнение разработки</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="my-5 p-4 warning-note">
+                            <h4><i class="fas fa-radiation-alt text-danger me-2"></i>Важное предупреждение!</h4>
+                            <p class="mb-0">
+                                Если вы делаете сначала desktop версию, а потом пытаетесь её "адаптировать" под мобильные, 
+                                вы делаете <strong>Desktop Last</strong>, а это как пытаться втиснуть слона в телефонную будку. 
+                                Неудобно, дорого и бессмысленно.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Основные принципы -->
+        <section id="principles" class="section-py bg-dark-alt">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2 class="display-3 fw-bold mb-3">
+                        <i class="fas fa-chess-board text-success me-3"></i>
+                        Основные принципы Mobile First
+                    </h2>
+                    <p class="lead fs-4">7 фундаментальных принципов, которые нужно понять</p>
+                </div>
+                
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-filter fa-3x"></i>
+                        </div>
+                        <h4>1. Контентный приоритет</h4>
+                        <p>
+                            На мобильном экране помещается только самое важное. Вы должны определить, 
+                            что действительно нужно пользователю, а что можно убрать или спрятать.
+                        </p>
+                        <div class="principle-example">
+                            <strong>Пример:</strong> На десктопе можно показать 10 пунктов меню, на мобильном — только 3-4 основных.
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-expand-alt fa-3x"></i>
+                        </div>
+                        <h4>2. Прогрессивное улучшение</h4>
+                        <p>
+                            Начинаем с базового функционала для мобильных, а для больших экранов добавляем 
+                            дополнительные возможности, анимации, эффекты.
+                        </p>
+                        <div class="principle-example">
+                            <strong>Пример:</strong> На мобильном — простой аккордеон, на десктопе — раскрытые блоки с hover-эффектами.
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-tachometer-alt fa-3x"></i>
+                        </div>
+                        <h4>3. Производительность прежде всего</h4>
+                        <p>
+                            Мобильные пользователи часто на медленном интернете. Каждый лишний килобайт — это потерянные пользователи.
+                        </p>
+                        <div class="principle-example">
+                            <strong>Пример:</strong> Ленивая загрузка изображений, оптимизация кода, минималистичный дизайн.
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-hand-pointer fa-3x"></i>
+                        </div>
+                        <h4>4. Touch-friendly интерфейсы</h4>
+                        <p>
+                            Пальцы больше курсора. Кнопки должны быть минимум 44×44 пикселя, достаточные отступы между элементами.
+                        </p>
+                        <div class="principle-example">
+                            <strong>Пример:</strong> На десктопе можно сделать ссылку в 12px, на мобильном нужна кнопка с чётким тапом.
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-columns fa-3x"></i>
+                        </div>
+                        <h4>5. Вертикальный ритм</h4>
+                        <p>
+                            Мобильные интерфейсы скроллятся вниз, а не в стороны. Контент должен быть организован в одну колонку.
+                        </p>
+                        <div class="principle-example">
+                            <strong>Пример:</strong> На десктопе — сетка 3 колонки, на мобильном — одна колонка с последовательным расположением.
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-compress-arrows-alt fa-3x"></i>
+                        </div>
+                        <h4>6. Адаптивная типографика</h4>
+                        <p>
+                            Шрифты должны быть читаемыми на любом устройстве. Используйте относительные единицы (rem, em, vw).
+                        </p>
+                        <div class="principle-example">
+                            <strong>Пример:</strong> На мобильном — заголовок 1.5rem, на десктопе — 2.5rem. Не фиксированные пиксели!
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-broadcast-tower fa-3x"></i>
+                        </div>
+                        <h4>7. Контекст использования</h4>
+                        <p>
+                            Мобильные пользователи находятся в движении, могут быть на улице, в транспорте. Интерфейс должен это учитывать.
+                        </p>
+                        <div class="principle-example">
+                            <strong>Пример:</strong> Высокий контраст для чтения на солнце, большие кнопки для использования на ходу.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ключевые идеи -->
+        <section id="core-ideas" class="section-py">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2 class="display-3 fw-bold mb-3">
+                        <i class="fas fa-lightbulb text-warning me-3"></i>
+                        Ключевые идеи и концепции
+                    </h2>
+                    <p class="lead fs-4">Глубокое погружение в философию подхода</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="core-idea-accordion">
+                            <div class="accordion" id="ideasAccordion">
+                                <!-- Идея 1 -->
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#idea1">
+                                            <i class="fas fa-brain me-3"></i>
+                                            <strong>Смена мышления (Mindset Shift)</strong>
+                                        </button>
+                                    </h2>
+                                    <div id="idea1" class="accordion-collapse collapse show" data-bs-parent="#ideasAccordion">
+                                        <div class="accordion-body">
+                                            <h5 class="text-white">Что меняется в голове разработчика:</h5>
+                                            <div class="row mt-4">
+                                                <div class="col-md-6">
+                                                    <div class="mindset-old p-3 mb-3">
+                                                        <h6 class="text-white"><i class="fas fa-times-circle text-danger me-2"></i>Старое мышление (Desktop First):</h6>
+                                                        <ul class="text-white">
+                                                            <li>"Сначала сделаю для большого экрана"</li>
+                                                            <li>"Мобильную версию потом доделаю"</li>
+                                                            <li>"На телефоне пусть будет попроще"</li>
+                                                            <li>"Это дополнительная работа"</li>
+                                                            <li>"Пользователи потерпят"</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mindset-new p-3 mb-3">
+                                                        <h6 class="text-white"><i class="fas fa-check-circle text-success me-2"></i>Новое мышление (Mobile First):</h6>
+                                                        <ul class="text-white">
+                                                            <li>"Сначала для мобильного, где сложнее"</li>
+                                                            <li>"Десктоп — это улучшенная версия"</li>
+                                                            <li>"На телефоне должно быть идеально"</li>
+                                                            <li>"Это основа, а не дополнение"</li>
+                                                            <li>"Пользователь всегда прав"</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Идея 2 -->
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#idea2">
+                                            <i class="fas fa-sitemap me-3"></i>
+                                            <strong>Иерархия контента (Content Hierarchy)</strong>
+                                        </button>
+                                    </h2>
+                                    <div id="idea2" class="accordion-collapse collapse" data-bs-parent="#ideasAccordion">
+                                        <div class="accordion-body text-white">
+                                            <h5>Как определить что важно:</h5>
+                                            <ol class="mt-3">
+                                                <li><strong>Задайте вопрос:</strong> "Что пользователь хочет сделать В ПЕРВУЮ ОЧЕРЕДЬ?"</li>
+                                                <li><strong>Приоритет действий:</strong> Одна основная задача на экран</li>
+                                                <li><strong>Прогрессивное раскрытие:</strong> Сначала база, потом детали</li>
+                                                <li><strong>Удаление дубликатов:</strong> Если можно убрать — убирайте</li>
+                                                <li><strong>Группировка:</strong> Объединяйте связанные элементы</li>
+                                            </ol>
+                                            
+                                            <div class="mt-4 p-4 bg-dark rounded">
+                                                <h6><i class="fas fa-code me-2"></i>Пример HTML структуры:</h6>
+                                                <pre><code class="language-html">&lt;!-- Mobile First структура --&gt;
+&lt;div class="container"&gt;
+    &lt;!-- 1. Самое важное --&gt;
+    &lt;header&gt;Навигация и логотип&lt;/header&gt;
+    
+    &lt;!-- 2. Основной контент --&gt;
+    &lt;main&gt;
+        &lt;section class="primary-action"&gt;
+            &lt;button&gt;Купить сейчас&lt;/button&gt;
+        &lt;/section&gt;
+        
+        &lt;!-- 3. Дополнительная информация --&gt;
+        &lt;section class="secondary-info"&gt;
+            &lt;h3&gt;Описание&lt;/h3&gt;
+            &lt;p&gt;Текст описания&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;!-- 4. Второстепенное --&gt;
+    &lt;footer&gt;Контакты и ссылки&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Идея 3 -->
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#idea3">
+                                            <i class="fas fa-cogs me-3"></i>
+                                            <strong>Техническая реализация</strong>
+                                        </button>
+                                    </h2>
+                                    <div id="idea3" class="accordion-collapse collapse" data-bs-parent="#ideasAccordion">
+                                        <div class="accordion-body text-white">
+                                            <h5>Как это работает технически:</h5>
+                                            
+                                            <div class="row mt-4">
+                                                <div class="col-md-6">
+                                                    <h6>CSS Медиазапросы:</h6>
+                                                    <pre><code class="language-css">/* Mobile First стили (база) */
+.container {
+    width: 100%;
+    padding: 1rem;
+}
+
+.button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+}
+
+/* Планшеты (min-width: 768px) */
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+        padding: 2rem;
+    }
+    
+    .button {
+        padding: 1.5rem 3rem;
+    }
+}
+
+/* Десктоп (min-width: 992px) */
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .button:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* Большие экраны (min-width: 1200px) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+    
+    .additional-content {
+        display: block; /* Показываем доп. контент */
+    }
+}</code></pre>
+                                                </div>
+                                                
+                                                <div class="col-md-6">
+                                                    <h6>Ключевые моменты:</h6>
+                                                    <ul>
+                                                        <li><code>min-width</code> вместо <code>max-width</code></li>
+                                                        <li>Базовые стили без медиазапросов</li>
+                                                        <li>Постепенное добавление возможностей</li>
+                                                        <li>Деградация для старых браузеров</li>
+                                                        <li>Mobile-first CSS фреймворки</li>
+                                                    </ul>
+                                                    
+                                                    <div class="mt-4 p-3 tip-note">
+                                                        <h6 class="text-white"><i class="fas fa-tips me-2"></i>Совет:</h6>
+                                                        <p class="mb-0 text-white">
+                                                            Используйте относительные единицы (rem, %, vw) вместо фиксированных пикселей. 
+                                                            Это сделает интерфейс более гибким.
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Реальные сценарии -->
+        <section id="real-scenarios" class="section-py bg-dark-alt">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2 class="display-3 fw-bold mb-3">
+                        <i class="fas fa-user-check text-info me-3"></i>
+                        Реальные сценарии использования
+                    </h2>
+                    <p class="lead fs-4">Почему mobile-first — это про людей, а не про пиксели</p>
+                </div>
+                
+                <div class="scenarios-container">
+                    <!-- Сценарий 1 -->
+                    <div class="scenario-card">
+                        <div class="scenario-header">
+                            <div class="scenario-icon">
+                                <i class="fas fa-subway fa-2x"></i>
+                            </div>
+                            <h3>Сценарий 1: Общественный транспорт</h3>
+                            <span class="scenario-tag">Наиболее частый</span>
+                        </div>
+                        <div class="scenario-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Контекст:</h5>
+                                    <ul>
+                                        <li><i class="fas fa-hand-paper"></i> Одна рука занята (держится за поручень)</li>
+                                        <li><i class="fas fa-volume-up"></i> Шумно, плохо слышно</li>
+                                        <li><i class="fas fa-shake"></i> Тряска, сложно попасть по мелким элементам</li>
+                                        <li><i class="fas fa-battery-half"></i> Батарея на 15%, экономия заряда</li>
+                                        <li><i class="fas fa-wifi"></i> Плохой интернет (метро, переходы)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Что нужно сделать:</h5>
+                                    <div class="requirements">
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Большие кнопки (минимум 44×44px)</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Минимальная зависимость от звука</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Оффлайн-функциональность</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Экономная загрузка данных</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Голосовое управление</span>
+                                        </div>  
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="scenario-example mt-4 p-3">
+                                <h6><i class="fas fa-code me-2"></i>Пример реализации:</h6>
+                                <pre><code class="language-html">&lt;!-- Кнопка для использования в транспорте --&gt;
+&lt;button class="transport-button" 
+        aria-label="Купить билет" 
+        data-voice-command="buy ticket"&gt;
+    &lt;i class="fas fa-ticket-alt"&gt;&lt;/i&gt;
+    &lt;span&gt;Купить билет&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;style&gt;
+.transport-button {
+    min-width: 120px;    /* Ширина для пальца */
+    min-height: 60px;    /* Высота для пальца */
+    font-size: 1.2rem;   /* Крупный текст */
+    padding: 1rem 2rem;  /* Большие отступы */
+    border-radius: 12px; /* Закругленные углы */
+    background: #007bff; /* Яркий цвет */
+    color: white;
+    border: 3px solid #0056b3; /* Контрастная граница */
+}
+
+/* Увеличение при касании для обратной связи */
+.transport-button:active {
+    transform: scale(0.95);
+}
+&lt;/style&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Сценарий 2 -->
+                    <div class="scenario-card">
+                        <div class="scenario-header">
+                            <div class="scenario-icon">
+                                <i class="fas fa-sun fa-2x"></i>
+                            </div>
+                            <h3>Сценарий 2: Яркое солнце на улице</h3>
+                            <span class="scenario-tag">Видимость</span>
+                        </div>
+                        <div class="scenario-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Проблемы:</h5>
+                                    <ul>
+                                        <li><i class="fas fa-sun"></i> Блики на экране</li>
+                                        <li><i class="fas fa-eye"></i> Плохая читаемость</li>
+                                        <li><i class="fas fa-temperature-high"></i> Перегрев устройства</li>
+                                        <li><i class="fas fa-battery-full"></i> Быстрый разряд батареи</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Решения:</h5>
+                                    <div class="requirements">
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Высокий контраст (WCAG AAA)</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Темная тема по умолчанию</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Упрощенная графика</span>
+                                        </div>
+                                        <div class="requirement">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <span>Минимальная анимация</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="scenario-example mt-4 p-3">
+                                <h6><i class="fas fa-palette me-2"></i>Цветовая схема для улицы:</h6>
+                                <div class="color-scheme d-flex gap-3 mt-3">
+                                    <div class="color-item">
+                                        <div class="color-box" style="background: #000000;"></div>
+                                        <span>Фон: #000000</span>
+                                    </div>
+                                    <div class="color-item">
+                                        <div class="color-box" style="background: #ffffff;"></div>
+                                        <span>Текст: #FFFFFF</span>
+                                    </div>
+                                    <div class="color-item">
+                                        <div class="color-box" style="background: #00ff00;"></div>
+                                        <span>Акцент: #00FF00</span>
+                                    </div>
+                                    <div class="color-item">
+                                        <div class="color-box" style="background: #ffff00;"></div>
+                                        <span>Важное: #FFFF00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5 text-center">
+                        <button class="btn btn-outline-light btn-lg" id="loadMoreScenarios">
+                            <i class="fas fa-plus-circle me-2"></i>
+                            Показать больше сценариев
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bootstrap 5 и Mobile First -->
+        <section id="bootstrap-philosophy" class="section-py">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2 class="display-3 fw-bold mb-3">
+                        <i class="fab fa-bootstrap text-purple me-3"></i>
+                        Bootstrap 5 и Mobile First философия
+                    </h2>
+                    <p class="lead fs-4">Как самый популярный фреймворк реализует mobile-first подход</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="bootstrap-intro p-4 mb-5">
+                            <h3 class="mb-4">
+                                <i class="fas fa-info-circle text-primary me-2"></i>
+                                Почему Bootstrap 5 — это mobile-first фреймворк
+                            </h3>
+                            <p class="fs-5">
+                                Начиная с версии 3 (2013), Bootstrap полностью перешел на mobile-first подход. 
+                                В Bootstrap 5 эта философия доведена до совершенства.
+                            </p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="bootstrap-feature-card h-100">
+                                    <div class="feature-header">
+                                        <i class="fas fa-mobile-alt fa-2x text-primary"></i>
+                                        <h4>Mobile-first сетка</h4>
+                                    </div>
+                                    <div class="feature-body">
+                                        <p>Базовые классы <code>.col</code> работают на мобильных, а модификаторы добавляются для больших экранов:</p>
+                                        <pre><code class="language-html">&lt;div class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;!-- На мобильном: 12 колонок --&gt;
+        &lt;!-- На планшете: 6 колонок --&gt;
+        &lt;!-- На десктопе: 4 колонки --&gt;
+        &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+            Карточка
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="bootstrap-feature-card h-100">
+                                    <div class="feature-header">
+                                        <i class="fas fa-eye-slash fa-2x text-warning"></i>
+                                        <h4>Утилиты видимости</h4>
+                                    </div>
+                                    <div class="feature-body">
+                                        <p>Показывайте/скрывайте элементы в зависимости от размера экрана:</p>
+                                        <pre><code class="language-html">&lt;!-- Видно только на мобильных --&gt;
+&lt;div class="d-block d-md-none"&gt;
+    Мобильное меню
+&lt;/div&gt;
+
+&lt;!-- Видно только на десктопе --&gt;
+&lt;div class="d-none d-md-block"&gt;
+    Десктопное меню
+&lt;/div&gt;
+
+&lt;!-- Видно на планшетах и больше --&gt;
+&lt;div class="d-none d-sm-block"&gt;
+    Дополнительный контент
+&lt;/div&gt;</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5">
+                            <h3 class="mb-4">
+                                <i class="fas fa-list-ol text-success me-2"></i>
+                                Брейкпоинты Bootstrap 5
+                            </h3>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Брейкпоинт</th>
+                                            <th>Размер</th>
+                                            <th>Префикс</th>
+                                            <th>Использование</th>
+                                            <th>Устройства</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>X-Small</td>
+                                            <td>&lt; 576px</td>
+                                            <td><code>col-</code></td>
+                                            <td>Базовые стили</td>
+                                            <td>Мобильные (вертикально)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Small</td>
+                                            <td>≥ 576px</td>
+                                            <td><code>col-sm-</code></td>
+                                            <td>Маленькие планшеты</td>
+                                            <td>Большие телефоны</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Medium</td>
+                                            <td>≥ 768px</td>
+                                            <td><code>col-md-</code></td>
+                                            <td>Планшеты</td>
+                                            <td>iPad, маленькие ноутбуки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Large</td>
+                                            <td>≥ 992px</td>
+                                            <td><code>col-lg-</code></td>
+                                            <td>Ноутбуки</td>
+                                            <td>13-15" ноутбуки</td>
+                                        </tr>
+                                        <tr>
+                                            <td>X-Large</td>
+                                            <td>≥ 1200px</td>
+                                            <td><code>col-xl-</code></td>
+                                            <td>Большие экраны</td>
+                                            <td>Десктопы, TV</td>
+                                        </tr>
+                                        <tr>
+                                            <td>XX-Large</td>
+                                            <td>≥ 1400px</td>
+                                            <td><code>col-xxl-</code></td>
+                                            <td>Огромные экраны</td>
+                                            <td>4K мониторы</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Практический гайд -->
+        <section id="step-by-step" class="section-py bg-dark-alt">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2 class="display-3 fw-bold mb-3">
+                        <i class="fas fa-code text-info me-3"></i>
+                        Пошаговый практический гайд
+                    </h2>
+                    <p class="lead fs-4">От идеи до реализации: 10 шагов к mobile-first сайту</p>
+                </div>
+                
+                <div class="steps-timeline">
+                    <!-- Шаг 1 -->
+                    <div class="step">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h4>Проанализируйте аудиторию</h4>
+                            <p>Узнайте, какие устройства используют ваши пользователи, их сценарии использования, ограничения.</p>
+                            <div class="step-tools">
+                                <span class="badge bg-dark">Google Analytics</span>
+                                <span class="badge bg-dark">Hotjar</span>
+                                <span class="badge bg-dark">Опросы</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 2 -->
+                    <div class="step">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h4>Определите ключевые действия</h4>
+                            <p>Что пользователь должен сделать на сайте? Какие 1-3 действия самые важные?</p>
+                            <div class="step-example">
+                                <strong>Пример для интернет-магазина:</strong>
+                                <ol>
+                                    <li>Найти товар</li>
+                                    <li>Добавить в корзину</li>
+                                    <li>Оформить заказ</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 3 -->
+                    <div class="step">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h4>Создайте мобильный wireframe</h4>
+                            <p>Нарисуйте структуру для экрана 320px. Только контент, без украшений.</p>
+                            <div class="step-tools">
+                                <span class="badge bg-dark">Figma</span>
+                                <span class="badge bg-dark">Adobe XD</span>
+                                <span class="badge bg-dark">Бумага и ручка</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 4 -->
+                    <div class="step">
+                        <div class="step-number">04</div>
+                        <div class="step-content">
+                            <h4>Напишите базовый HTML</h4>
+                            <p>Семантическая разметка, правильная иерархия заголовков, доступность.</p>
+                            <div class="step-code">
+                                <pre><code class="language-html">&lt;!-- Mobile-first структура --&gt;
+&lt;header&gt;
+    &lt;nav aria-label="Основная навигация"&gt;
+        &lt;button class="menu-toggle"&gt;Меню&lt;/button&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;h1&gt;Главный заголовок&lt;/h1&gt;
+    &lt;section&gt;
+        &lt;h2&gt;Основной контент&lt;/h2&gt;
+    &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 5 -->
+                    <div class="step">
+                        <div class="step-number">05</div>
+                        <div class="step-content">
+                            <h4>Добавьте mobile-first CSS</h4>
+                            <p>Базовые стили без медиазапросов. Используйте относительные единицы.</p>
+                            <div class="step-code">
+                                <pre><code class="language-css">/* Базовые стили для мобильных */
+:root {
+    --base-font-size: 16px;
+    --spacing-unit: 1rem;
+}
+
+body {
+    font-size: var(--base-font-size);
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    padding: var(--spacing-unit);
+}
+
+.button {
+    min-height: 44px;
+    min-width: 44px;
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаг 6-10 -->
+                    <div class="step">
+                        <div class="step-number">06-10</div>
+                        <div class="step-content">
+                            <h4>Дальнейшие шаги:</h4>
+                            <ol>
+                                <li><strong>Шаг 6:</strong> Добавьте медиазапросы для планшетов</li>
+                                <li><strong>Шаг 7:</strong> Добавьте стили для десктопов</li>
+                                <li><strong>Шаг 8:</strong> Оптимизируйте производительность</li>
+                                <li><strong>Шаг 9:</strong> Протестируйте на реальных устройствах</li>
+                                <li><strong>Шаг 10:</strong> Соберите фидбек и итерируйте</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-5 text-center">
+                    <div class="checklist-card p-4">
+                        <h4 class="mb-3">
+                            <i class="fas fa-clipboard-check text-success me-2"></i>
+                            Чек-лист для проверки
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="check1">
+                                    <label class="form-check-label" for="check1">
+                                        Все кнопки минимум 44×44px
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="check2">
+                                    <label class="form-check-label" for="check2">
+                                        Контент читается без горизонтального скролла
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="check3">
+                                    <label class="form-check-label" for="check3">
+                                        Изображения адаптивные (srcset)
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="check4">
+                                    <label class="form-check-label" for="check4">
+                                        Шрифты не менее 16px для основного текста
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="check5">
+                                    <label class="form-check-label" for="check5">
+                                        Touch-события вместо hover
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="check6">
+                                    <label class="form-check-label" for="check6">
+                                        Страница грузится менее чем за 3 секунды
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">
+                        <h3 class="logo-text mb-3">
+                            <i class="fas fa-layer-group me-2"></i>
+                            MobileFirst Guide
+                        </h3>
+                        <p>Полное руководство по mobile-first подходу для начинающих и опытных разработчиков.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Навигация</h5>
+                    <ul class="footer-links">
+                        <li><a href="#what-is">Что такое?</a></li>
+                        <li><a href="#principles">Принципы</a></li>
+                        <li><a href="#scenarios">Сценарии</a></li>
+                        <li><a href="#bootstrap">Bootstrap 5</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5>Практика</h5>
+                    <ul class="footer-links">
+                        <li><a href="#step-by-step">Пошаговый гайд</a></li>
+                        <li><a href="#code-examples">Примеры кода</a></li>
+                        <li><a href="#common-mistakes">Типичные ошибки</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5>Контакты</h5>
+                    <div class="social-links">
+                        <a href="https://github.com/absolutelowtab" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://t.me/jp_key" class="social-link">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-5">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        &copy; 2026 Учебник "Mobile First: как проектировать интерфейсы под реальные сценарии использования" by Jp_key
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <!-- Модальное окно шпаргалки -->
+    <div class="modal fade" id="cheatSheetModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-star me-2"></i>
+                        Шпаргалка по Mobile First
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="cheat-sheet-section mb-4">
+                                <h6><i class="fas fa-code text-primary me-2"></i>Основные медиазапросы</h6>
+                                <pre class="mb-3"><code>/* Mobile First */
+@media (min-width: 576px) { /* sm */ }
+@media (min-width: 768px) { /* md */ }
+@media (min-width: 992px) { /* lg */ }
+@media (min-width: 1200px) { /* xl */ }
+@media (min-width: 1400px) { /* xxl */ }</code></pre>
+                            </div>
+                            
+                            <div class="cheat-sheet-section mb-4">
+                                <h6><i class="fas fa-mobile-alt text-success me-2"></i>Размеры touch-элементов</h6>
+                                <ul class="list-unstyled">
+                                    <li>• Кнопки: min 44×44px</li>
+                                    <li>• Ссылки: min 24px высота</li>
+                                    <li>• Отступы между элементами: min 8px</li>
+                                    <li>• Размер шрифта: min 16px</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="cheat-sheet-section mb-4">
+                                <h6><i class="fab fa-bootstrap text-purple me-2"></i>Bootstrap 5 классы</h6>
+                                <ul class="list-unstyled">
+                                    <li><code>.col-12 .col-md-6 .col-lg-4</code></li>
+                                    <li><code>.d-none .d-md-block</code></li>
+                                    <li><code>.mt-3 .mt-md-0</code></li>
+                                    <li><code>.text-center .text-md-start</code></li>
+                                    <li><code>.order-1 .order-md-2</code></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="cheat-sheet-section mb-4">
+                                <h6><i class="fas fa-bolt text-warning me-2"></i>Оптимизация</h6>
+                                <ul class="list-unstyled">
+                                    <li>• Ленивая загрузка изображений</li>
+                                    <li>• Минификация CSS/JS</li>
+                                    <li>• WebP формат изображений</li>
+                                    <li>• Кэширование ресурсов</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Главное правило:</strong> Сначала думай о мобильном, потом о десктопе. Mobile First = User First!
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary" onclick="printCheatSheet()">
+                        <i class="fas fa-print me-2"></i>Распечатать
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно видео -->
+    <div class="modal fade" id="videoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-video me-2"></i>
+                        Видео-объяснение
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-film fa-4x text-primary mb-3"></i>
+                        <h4>Да пошел ты!</h4>
+                        <p class="mb-0">Видео пока не готово (и не планируется), но ты и так всё поймешь из этого руководства!</p>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Лучше потрать время на практику, чем на просмотр видео
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary" onclick="window.open('https://www.youtube.com/results?search_query=mobile+first+design', '_blank')">
+                        <i class="fab fa-youtube me-2"></i>Искать на YouTube (не нажимай)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно квиза -->
+    <div class="modal fade" id="quizModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-brain me-2"></i>
+                        Проверка знаний
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Контент квиза будет добавлен через JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
